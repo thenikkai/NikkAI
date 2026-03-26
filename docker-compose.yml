@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  nikkai:
+    build: .
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - SOLANA_RPC_URL=${SOLANA_RPC_URL:-https://api.mainnet-beta.solana.com}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - .:/app
+    command: ["verify", "--demo", "So11111111111111111111111111111111111111112"]
